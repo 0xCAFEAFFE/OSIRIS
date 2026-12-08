@@ -9,9 +9,9 @@ The **O**pen **S**ource **I**onizing **R**adiation **I**ndication **S**ystem can
 
 The system is powered by a single cell LiPo battery through a soft-latch and MCP1640 boost converter. A high voltage supply provides 400V to the infamous SBM-20 G-M tube for radiation detection, a pulse amplifier shapes the signal for processing by the ATmega328PB microcontroller at the core of the system. A 32kHz clock crystal provides an accurate time base to the MCU. The battery can be charged through the Micro-USB connector and MCP73831 linear charger, the CH340 USB-UART bridge enumerates the device as a virtual serial COM port when connected to a PC, which can be used for updating the firmware, configuration, debugging and logging. A low power, reflective LCD, a foil keypad and an electromechanical beeper form a lean user interface, a 3D-printed snap-fit enclosure keeps everything together in a portable and compact form factor.
 
-The circuit schematics and layout overview is released under *CC BY-NC-SA 4.0* in the `hardware/electronics` folder of this repository.
+The circuit schematics, PCB layout overview and Gerber files are released under *CC BY-NC-SA 4.0* in the `hardware/electronics` folder of this repository.
 
-To deter copycats from profiting off this project without contributing, the manufacturing files are currently not freely available but the bare PCB is available for a symbolic fee in my [Tindie store](https://www.tindie.com/stores/0xcafeaffe/), a partially populated kit is available there as well.
+If you don't feel like soldering yourself or if you want to support this project, you can buy the PCB, components and enclosure in my [Tindie store](https://www.tindie.com/stores/0xcafeaffe/).
 
 The STL files for the enclosure are released under *CC BY-NC-SA 4.0* and are available in the `hardware/mechanical` folder of this repository and on [Thingiverse](https://www.thingiverse.com/thing:7263135).
 
@@ -73,17 +73,18 @@ The bootloader was compiled using `avr-gcc v15.1.0` as well, resulting in a 510 
 
 Fuse settings: Low =0xE2, High =0xD6, Extended =0xFF.
 
-While flashing the bootloader via ISP, USB must be connected to provide power to the system.
+While flashing the bootloader via ISP, USB must be connected to provide power to the system. The batch scripts expect a USBasp as ISP programmer.
 
-In case the default UART setting is way off, the bootloader might not receive the firmware correctly. I'd therefore recommend, when flashing the bootloader via ISP for the first time, to once flash the application via ISP as well, to already have the UART calibration routine in place. Once the application runs, it will auto-calibrate the UART and from there on the bootloader should work as well.
+In case the default UART setting is way off, the bootloader might not receive the application firmware correctly. In that case, I'd recommend, to once flash the application via ISP as well, to already have the UART calibration routine in place. Once the application runs, it will auto-calibrate the UART and from there on the bootloader should work as well.
 
 
 ### Warnings :warning:
 
- - The linear charger is set to a current of 300mA, the connected battery therefore needs to have a capacity of at least 300mAh for a safe charging rate of 1C. 
- - Don't let the battery charge unattended.
- - Don't touch the high voltage path of the PCB while power is on
- - The capacitors stay charged for some for a while after turning off the device.
+- The linear charger is set to a current of 300mA, the connected battery therefore needs to have a capacity of at least 300mAh for a safe charging rate of 1C.
+- Do not attempt to charge non-rechargable batteries.
+- Do not let the battery charge unattended.
+- Do not touch the PCB while the device is powered on, high voltage is present.
+- The high voltage capacitors stay charged for a while after powering off the device.
 
 ### Limits
 
