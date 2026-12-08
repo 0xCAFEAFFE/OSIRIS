@@ -3,8 +3,6 @@
 
 The **O**pen **S**ource **I**onizing **R**adiation **I**ndication **S**ystem can serve as a standalone Geiger counter or dosimeter and as a data logger or true random number generator when connected to a PC. It uses widely available components and is optimized for low power consumption, making it well suited for portable operation.
 
-:construction: The documentation is still under construction. :construction:
-
 ### Hardware Overview
 
 The system is powered by a single cell LiPo battery through a soft-latch and MCP1640 boost converter. A high voltage supply provides 400V to the infamous SBM-20 G-M tube for radiation detection, a pulse amplifier shapes the signal for processing by the ATmega328PB microcontroller at the core of the system. A 32kHz clock crystal provides an accurate time base to the MCU. The battery can be charged through the Micro-USB connector and MCP73831 linear charger, the CH340 USB-UART bridge enumerates the device as a virtual serial COM port when connected to a PC, which can be used for updating the firmware, configuration, debugging and logging. A low power, reflective LCD, a foil keypad and an electromechanical beeper form a lean user interface, a 3D-printed snap-fit enclosure keeps everything together in a portable and compact form factor.
@@ -98,6 +96,4 @@ This device should not be considered a scientific instrument or safety equipment
 
 ### Contact
 
-Questions and feedback are appreciated!
-
-105112757+0xCAFEAFFE@users.noreply.github.com
+Questions and feedback are appreciated, please open an issue to reach me!
